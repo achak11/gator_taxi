@@ -1,0 +1,24 @@
+# Compiler
+JAVAC = javac
+
+# Compiler flags
+JFLAGS = -g
+
+# Directory for .class files
+CLASSES_DIR = .
+
+# Source files
+SRCS = Main.java MinHeapDetails.java RbtNodeDetails.java RbTreeDetails.java RideDetails.java RbtColour.java
+
+# Object files
+OBJS = $(SRCS:%.java=%.class)
+
+# Targets
+default: run
+
+%.class: %.java
+	$(JAVAC) $(JFLAGS) $< 
+
+build: $(OBJS)
+
+run: build
